@@ -23,7 +23,7 @@ run_probe() {
 	php_coverage+=("$output")
 }
 
-for fixture in ScriptSubstitutionMatrix DeviceCollectorMessages ReportMessageDelivery ExternalLinkMessage MessageFormatting TrustedActionMessages PackageManifestMatrix PackageSaveMatrix ConstantTimeGuardMatrix GraphDrilldownMarkup HtmlGraphMarkup FollowupSinkMarkup CactiLogOutputProbe RenderOutputContext CardWidgetMarkup StatusPillMarkup SpikekillMutationMatrix SpikekillFloatDebug RowGuardMatrix DnsPtrResponseMatrix AuthPermissionScopeMatrix AdministrationHardening HostReindexCommand PluginSetupConfigScope FilterRequestVarInt PageRequestIdOutput FilterActionCoverage ScriptCommandRejection DatabaseConnectionCleanup ReplicateUserPermissions AutomationNetworkRangeLimit AutomationRangeLimitEntryPoints SecretFieldSaveMatrix AuthHardeningMatrix StreamDeviceSupport ThemeInheritanceMatrix; do
+for fixture in ScriptSubstitutionMatrix DeviceCollectorMessages ReportMessageDelivery ExternalLinkMessage MessageFormatting TrustedActionMessages PackageManifestMatrix PackageSaveMatrix ConstantTimeGuardMatrix GraphDrilldownMarkup HtmlGraphMarkup FollowupSinkMarkup CactiLogOutputProbe RenderOutputContext CardWidgetMarkup StatusPillMarkup SpikekillMutationMatrix SpikekillFloatDebug RowGuardMatrix DnsPtrResponseMatrix AuthPermissionScopeMatrix AdministrationHardening HostReindexCommand PluginSetupConfigScope FilterRequestVarInt PageRequestIdOutput FilterActionCoverage ScriptCommandRejection DatabaseConnectionCleanup ReplicateUserPermissions AutomationNetworkRangeLimit AutomationRangeLimitEntryPoints SecretFieldSaveMatrix AuthHardeningMatrix StreamDeviceSupport; do
 	if [[ -f "tests/fixtures/Core/$fixture.php" ]]; then
 		run_probe "$fixture.php" "$fixture"
 	fi
@@ -268,6 +268,9 @@ fi
 if [[ -f tests/fixtures/Core/BulkActionPostOnly.php ]]; then
 	run_probe BulkActionPostOnly.php bulk-action-post-only
 fi
+if [[ -f tests/fixtures/Core/ThemeInheritanceMatrix.php ]]; then
+	run_probe ThemeInheritanceMatrix.php ThemeInheritanceMatrix
+fi
 run_probe ThemeGraphPalette.php theme-graph-palette
 run_probe DbSessionWrite.php db-session-write
 
@@ -381,11 +384,14 @@ done
 # when CACTI_THEME_COVERAGE is set. They are slow, so they run only when the
 # change touches a theme or a stylesheet one of those specs loads.
 theme_specs=()
-for spec in develop-theme-correctness develop-theme-cleanup develop-theme-palettes; do
+for spec in develop-theme-correctness develop-theme-cleanup; do
 	if [[ -f "tests/e2e/tests/$spec.spec.ts" ]]; then
 		theme_specs+=("tests/e2e/tests/$spec.spec.ts")
 	fi
 done
+if [[ -f tests/e2e/tests/develop-theme-palettes.spec.ts ]]; then
+	theme_specs+=("tests/e2e/tests/develop-theme-palettes.spec.ts")
+fi
 browser_specs+=("tests/authorized-post-actions.spec.js")
 theme_coverage=0
 if (( ${#theme_specs[@]} )); then
